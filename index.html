@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f5ef">
+<meta name="description" content="Isaac Mortensen, actuarial science major at Brigham Young University.">
+<title>Isaac Mortensen — Actuarial Science Student</title>
+<style>
+:root{color-scheme:light;--paper:#f5f5ef;--surface:#fffefa;--ink:#1c3025;--forest:#2f5c45;--forest-dark:#244a37;--sage:#748d7b;--muted:#627168;--line:#dce3dc;--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;--sans:"Aptos","Segoe UI",ui-sans-serif,system-ui,-apple-system,sans-serif;--serif:Georgia,"Times New Roman",serif;--max:1120px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.32;background-image:linear-gradient(rgba(47,92,69,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(47,92,69,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+a{color:inherit;text-decoration:none}button{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.eyebrow,.nav-link,.brand,.tag,.small-label,.footer-note{font-family:var(--mono)}
+.eyebrow{color:var(--forest);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--forest);outline-offset:4px}
+/* Sticky navigation */
+.site-header{position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(28,48,37,.12);background:rgba(250,250,246,.92);backdrop-filter:blur(14px)}
+.nav-shell{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:inline-flex;align-items:center;gap:11px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fffefa;background:var(--forest);font-size:10px}
+.nav-list{display:flex;align-items:center;gap:5px;margin:0;padding:0;list-style:none}
+.nav-link,.projects-toggle{display:inline-flex;min-height:40px;align-items:center;gap:9px;padding:0 14px;border:0;border-radius:6px;color:#53645a;background:transparent;font-size:11px;cursor:pointer;transition:background .18s,color .18s}
+.nav-link:hover,.nav-link:focus-visible,.projects-toggle:hover,.projects-toggle:focus-visible{color:var(--forest-dark);background:rgba(47,92,69,.08);outline:none}
+.projects-item{position:relative}
+.chevron{width:7px;height:7px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.projects-item.open .chevron{transform:rotate(225deg) translate(-1px,-1px)}
+.dropdown{position:absolute;top:calc(100% + 8px);left:0;width:300px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--surface);box-shadow:0 16px 44px rgba(31,52,39,.13);opacity:0;visibility:hidden;transform:translateY(5px);transition:.18s ease}
+.projects-item:hover .dropdown,.projects-item:focus-within .dropdown,.projects-item.open .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown-label{padding:8px 10px 7px;color:#78857c;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.dropdown a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border-radius:5px;color:var(--ink);font-size:12px}
+.dropdown a:hover,.dropdown a:focus-visible{color:var(--forest);background:#edf2ec;outline:none}
+.dropdown a span:last-child{color:var(--sage);font:10px var(--mono)}
+.menu-button{display:none;width:40px;height:40px;place-items:center;border:1px solid var(--line);border-radius:7px;color:var(--ink);background:transparent;cursor:pointer}
+.menu-button svg{width:18px;height:18px}
+/* Hero */
+.hero{min-height:590px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:72px;padding-block:82px 76px}
+.hero-copy{max-width:630px}
+.hero-copy .eyebrow{display:flex;align-items:center;gap:10px}
+.hero-copy .eyebrow::before{content:"";width:24px;height:1px;background:var(--forest)}
+h1{margin:22px 0 20px;font-family:var(--serif);font-size:clamp(48px,6.2vw,76px);font-weight:500;line-height:1.02;letter-spacing:-.055em}
+h1 span{color:var(--forest);font-family:var(--mono);font-size:.86em;font-weight:400;letter-spacing:-.09em}
+.hero-copy p{max-width:540px;margin:0;color:#59695e;font-size:15px;line-height:1.9}
+.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:29px}
+.button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:10px;padding:0 15px;border:1px solid #d2dcd3;border-radius:6px;color:#294334;font:10px var(--mono);transition:.18s}
+.button:hover{border-color:var(--sage);transform:translateY(-2px)}
+.button.primary{border-color:var(--forest);color:#fff;background:var(--forest)}
+.button.primary:hover{border-color:var(--forest-dark);background:var(--forest-dark)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:19px;margin-top:41px;color:#758278;font:9px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.hero-meta span{display:flex;align-items:center;gap:8px}
+.hero-meta b{width:4px;height:4px;border-radius:50%;background:#9eac9f}
+/* Student profile card */
+.profile-card{position:relative;width:100%;max-width:430px;justify-self:end;padding:27px;border:1px solid #dce3dc;border-radius:11px;background:linear-gradient(145deg,#fffefa,#edf2ec 95%);box-shadow:0 25px 70px rgba(35,62,44,.09)}
+.profile-card::after{content:"";position:absolute;width:130px;height:130px;right:23px;top:21px;border:1px solid rgba(47,92,69,.11);border-radius:50%;box-shadow:0 0 0 17px rgba(47,92,69,.035),0 0 0 35px rgba(47,92,69,.025);pointer-events:none}
+.profile-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.profile-top .small-label{color:#718076;font-size:9px;letter-spacing:.1em}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#6d9275}
+.profile-main{position:relative;z-index:1;padding-block:28px 24px}
+.profile-main small{display:block;color:#718076;font:9px var(--mono);letter-spacing:.11em;text-transform:uppercase}
+.profile-main h2{max-width:290px;margin:10px 0 12px;font:500 clamp(27px,3.4vw,37px)/1.12 var(--serif);letter-spacing:-.045em}
+.profile-main p{max-width:290px;margin:0;color:#66756b;font-size:12px;line-height:1.8}
+.profile-bottom{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:17px;border-top:1px solid var(--line)}
+.profile-detail small{display:block;color:#78857c;font:8px var(--mono);letter-spacing:.08em}
+.profile-detail strong{display:block;margin-top:5px;color:#294334;font:12px var(--mono)}
+/* Projects */
+.content-section{padding-block:96px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:30px}
+.section-head h2,.about-grid h2,.contact h2{margin:9px 0 0;font:500 clamp(32px,4vw,46px)/1.12 var(--serif);letter-spacing:-.05em}
+.section-head p{max-width:340px;margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.project-grid{max-width:720px}
+.project-card{display:block;padding:25px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 8px 28px rgba(35,62,44,.035);transition:transform .2s,border-color .2s,box-shadow .2s}
+.project-card:hover{transform:translateY(-3px);border-color:#9aafa0;box-shadow:0 14px 32px rgba(35,62,44,.08)}
+.project-card-top{display:flex;align-items:center;justify-content:space-between;color:#77857b;font:9px var(--mono);letter-spacing:.08em}
+.project-card h3{margin:25px 0 9px;color:var(--ink);font:500 clamp(23px,3vw,29px)/1.25 var(--serif);letter-spacing:-.035em}
+.project-card p{max-width:570px;margin:0;color:#59695e;font-size:13px;line-height:1.85}
+.project-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:23px;padding-top:16px;border-top:1px solid #e5eae4}
+.tag{display:inline-flex;padding:5px 8px;border:1px solid #dce3dc;border-radius:4px;color:#526359;background:rgba(47,92,69,.035);font-size:9px}
+.card-link{color:var(--forest);font:10px var(--mono)}
+.card-link b{margin-left:5px;font-size:15px;font-weight:400}
+/* About and contact */
+.about-section{padding-block:72px 94px;border-top:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:80px;align-items:start}
+.about-copy p{margin:0 0 16px;color:#59695e;font-size:13px;line-height:1.9}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.contact{padding:43px 0 49px;border-top:1px solid var(--line)}
+.contact-inner{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.contact h2{font-size:clamp(29px,4vw,40px)}
+.contact-links{display:flex;flex-wrap:wrap;gap:9px}
+.contact-link{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:5px;color:#294334;font:9px var(--mono);transition:.18s}
+.contact-link:hover{border-color:var(--forest);color:var(--forest)}
+.site-footer{display:flex;justify-content:space-between;gap:16px;padding:17px 0 23px;border-top:1px solid var(--line);color:#78857c;font:9px var(--mono)}
+@media(max-width:800px){.hero{gap:35px;grid-template-columns:1fr .88fr}.about-grid{gap:42px}}
+@media(max-width:640px){
+  .wrap{width:min(var(--max),calc(100% - 36px))}
+  .nav-shell{min-height:64px}
+  .menu-button{display:grid}
+  .nav-list{display:none;position:absolute;top:64px;right:0;left:0;align-items:stretch;gap:4px;padding:12px 18px 17px;border-bottom:1px solid var(--line);background:#f7f8f3}
+  .nav-list.mobile-open{display:flex;flex-direction:column}
+  .nav-link,.projects-toggle{width:100%;justify-content:space-between;padding-inline:12px}
+  .projects-item{width:100%}
+  .dropdown{position:static;display:none;width:100%;margin:4px 0 5px;transform:none;box-shadow:none}
+  .projects-item:hover .dropdown,.projects-item:focus-within .dropdown,.projects-item.open .dropdown{display:block;opacity:1;visibility:visible;transform:none}
+  .hero{min-height:unset;grid-template-columns:1fr;gap:38px;padding-block:67px 54px}
+  h1{font-size:clamp(46px,12vw,67px)}
+  .hero-copy p{font-size:14px}
+  .hero-meta{gap:13px;margin-top:31px;font-size:8px}
+  .profile-card{justify-self:center;max-width:480px}
+  .content-section{padding-block:70px}
+  .section-head{display:block}
+  .section-head p{margin-top:12px}
+  .about-section{padding-block:58px 70px}
+  .about-grid{grid-template-columns:1fr;gap:22px}
+  .contact-inner{align-items:flex-start;flex-direction:column}
+  .site-footer{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav-shell">
+    <a class="brand" href="#home" aria-label="Isaac Mortensen home"><span class="brand-mark">IM</span><span>ISAAC MORTENSEN</span></a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list" id="nav-list">
+        <li><a class="nav-link" href="#home">Home</a></li>
+        <li class="projects-item" id="projects-item">
+          <button class="projects-toggle" id="projects-toggle" type="button" aria-expanded="false" aria-controls="project-menu">Projects <span class="chevron" aria-hidden="true"></span></button>
+          <div class="dropdown" id="project-menu" role="menu" aria-label="Projects">
+            <div class="dropdown-label">Student project</div>
+            <a role="menuitem" href="upload/project.html">Ranking National Parks by Trail Experience <span>↗</span></a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="#about">About</a></li>
+      </ul>
+    </nav>
+    <button class="menu-button" id="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-list">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+  <section class="wrap hero" id="home" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div class="eyebrow">Actuarial science student · Salt Lake Valley</div>
+      <h1 id="hero-title">Learning to<br>measure <span>risk.</span></h1>
+      <p>I’m Isaac, an actuarial science major at Brigham Young University. I’m beginning my studies and building my skills in R, statistics, and data analysis through coursework and projects.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#projects">View my project <span aria-hidden="true">↘</span></a>
+        <a class="button" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-meta"><span><b></b> Actuarial science</span><span><b></b> R programming</span><span><b></b> Student projects</span></div>
+    </div>
+    <aside class="profile-card" aria-label="Student profile">
+      <div class="profile-top"><span class="small-label">STUDENT PROFILE</span><span class="status-dot" aria-hidden="true"></span></div>
+      <div class="profile-main">
+        <small>Current focus</small>
+        <h2>Actuarial science &amp; data</h2>
+        <p>Building a foundation in risk, statistics, and practical data analysis, one project at a time.</p>
+      </div>
+      <div class="profile-bottom">
+        <div class="profile-detail"><small>UNIVERSITY</small><strong>Brigham Young</strong></div>
+        <div class="profile-detail"><small>SKILL</small><strong>R</strong></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="wrap content-section" id="projects" aria-labelledby="projects-title">
+    <div class="section-head">
+      <div><div class="eyebrow">Learning by doing</div><h2 id="projects-title">Project</h2></div>
+      <p>A student project using R to explore trail experience across U.S. national parks.</p>
+    </div>
+    <div class="project-grid">
+      <a class="project-card" href="upload/project.html">
+        <div class="project-card-top"><span>R PROJECT</span><span aria-hidden="true">↗</span></div>
+        <h3>Ranking National Parks by Trail Experience</h3>
+        <p>An exploratory project comparing trail experience across national parks using trail data and R.</p>
+        <div class="project-bottom"><span class="tag">R</span><span class="card-link">Open project <b aria-hidden="true">↗</b></span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="about-section" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div><div class="eyebrow">About me</div><h2 id="about-title">At the start<br>of the journey.</h2></div>
+      <div class="about-copy">
+        <p>I’m an actuarial science major at Brigham Young University and a beginning student. I’m developing my understanding of actuarial science and building experience through coursework and personal projects.</p>
+        <p>I have skills in R and am interested in using data to explore risk and answer practical questions. This portfolio will grow as I continue learning.</p>
+        <div class="skills" aria-label="Skills"><span class="tag">R</span><span class="tag">Actuarial science student</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap contact">
+      <div class="contact-inner">
+        <div><div class="eyebrow">Say hello</div><h2>Let’s connect.</h2></div>
+        <div class="contact-links">
+          <a class="contact-link" href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile; replace with your URL">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="contact-link" href="https://github.com/your-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile; replace with your URL">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap site-footer"><span>© 2026 ISAAC MORTENSEN</span><span class="footer-note">ACTUARIAL SCIENCE · BYU</span></div>
+  </footer>
+</main>
+<script>
+  const projectsItem = document.getElementById('projects-item');
+  const projectsToggle = document.getElementById('projects-toggle');
+  const menuButton = document.getElementById('menu-button');
+  const navList = document.getElementById('nav-list');
+
+  projectsToggle.addEventListener('click', () => {
+    const open = projectsItem.classList.toggle('open');
+    projectsToggle.setAttribute('aria-expanded', String(open));
+  });
+
+  menuButton.addEventListener('click', () => {
+    const open = navList.classList.toggle('mobile-open');
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  });
+
+  document.querySelectorAll('#nav-list a').forEach(link => link.addEventListener('click', () => {
+    projectsItem.classList.remove('open');
+    projectsToggle.setAttribute('aria-expanded', 'false');
+    navList.classList.remove('mobile-open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation menu');
+  }));
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      projectsItem.classList.remove('open');
+      projectsToggle.setAttribute('aria-expanded', 'false');
+      navList.classList.remove('mobile-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>
+</body>
+</html>
